@@ -1,0 +1,7 @@
+{
+  "name": "flowise-server",
+  "private": true,
+  "scripts": { "start": "flowise start" },
+  "dependencies": { "flowise": "3.1.4" },
+  "overrides": { "better-sqlite3": "12.11.1" }
+}

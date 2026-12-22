@@ -1,0 +1,21 @@
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+flowise-server/data/
+data_service/shop.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Editor and AI tool files
+.vscode/
+.idea/
+.agents/
+.claude/
+
+# Logs
+*.log

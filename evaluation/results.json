@@ -1,0 +1,1578 @@
+[
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many customers are there?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many customers are there?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many customers are from India?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE country = 'India';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many customers are from India?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE country = 'India';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many orders were cancelled?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many orders were cancelled?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "List the names of all product categories.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT name FROM categories;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "List the names of all product categories.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT name FROM categories;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What is the average review rating across all reviews?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(rating) FROM reviews;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What is the average review rating across all reviews?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(rating) FROM reviews;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many business customers signed up in 2024?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'business' AND signup_date >= '2024-01-01' AND signup_date < '2025-01-01';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many business customers signed up in 2024?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'business' AND signup_date >= '2024-01-01' AND signup_date < '2025-01-01';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many products are in each category? Return category name and count.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name, COUNT(p.product_id) AS product_count\nFROM categories c\nLEFT JOIN products p ON c.category_id = p.category_id\nGROUP BY c.category_id;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many products are in each category? Return category name and count.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name, COUNT(p.product_id) AS product_count\nFROM categories c\nLEFT JOIN products p ON c.category_id = p.category_id\nGROUP BY c.category_id;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What is the total revenue from completed orders?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT SUM(oi.quantity * oi.unit_price) AS total_revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What is the total revenue from completed orders?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT SUM(oi.quantity * oi.unit_price) AS total_revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What is the revenue from completed orders for each category? Return category name and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed'\nGROUP BY c.name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What is the revenue from completed orders for each category? Return category name and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed'\nGROUP BY c.name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "Which 5 products sold the most units in completed orders? Return product name and units.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name, SUM(oi.quantity) AS units\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY oi.product_id\nORDER BY units DESC\nLIMIT 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "Which 5 products sold the most units in completed orders? Return product name and units.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name, SUM(oi.quantity) AS units\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY oi.product_id\nORDER BY units DESC\nLIMIT 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "Which country has the most customers? Return only the country.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT country FROM customers GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "Which country has the most customers? Return only the country.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT country FROM customers GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many customers have never placed an order?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE customer_id NOT IN (SELECT DISTINCT customer_id FROM orders);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many customers have never placed an order?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE customer_id NOT IN (SELECT DISTINCT customer_id FROM orders);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many completed orders were placed in each month of 2025? Return month as YYYY-MM and count.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS count\nFROM orders\nWHERE status = 'completed' AND strftime('%Y', order_date) = '2025'\nGROUP BY month;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many completed orders were placed in each month of 2025? Return month as YYYY-MM and count.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS count\nFROM orders\nWHERE status = 'completed' AND strftime('%Y', order_date) = '2025'\nGROUP BY month;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "Who are the top 3 customers by revenue from completed orders? Return customer name and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed'\nGROUP BY c.customer_id\nORDER BY revenue DESC\nLIMIT 3;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "Who are the top 3 customers by revenue from completed orders? Return customer name and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed'\nGROUP BY c.customer_id\nORDER BY revenue DESC\nLIMIT 3;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What is the average value of a completed order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(oi.quantity * oi.unit_price) AS avg_order_value\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What is the average value of a completed order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(oi.quantity * oi.unit_price) AS avg_order_value\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What percentage of all orders were returned?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT CAST(SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage_returned FROM orders;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What percentage of all orders were returned?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT CAST(SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage_returned FROM orders;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What is the total profit from completed orders, where profit is revenue minus product cost?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT SUM(oi.quantity * oi.unit_price - p.cost * oi.quantity) AS total_profit\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What is the total profit from completed orders, where profit is revenue minus product cost?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT SUM(oi.quantity * oi.unit_price - p.cost * oi.quantity) AS total_profit\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "Which category has the highest average review rating? Return only the category name.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY c.category_id, c.name\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "Which category has the highest average review rating? Return only the category name.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY c.category_id, c.name\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "Which products have an average rating below 3.5? Return product names.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name\nFROM products p\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY p.product_id\nHAVING AVG(r.rating) < 3.5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "Which products have an average rating below 3.5? Return product names.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name\nFROM products p\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY p.product_id\nHAVING AVG(r.rating) < 3.5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "How many customers placed more than 15 orders?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS count FROM (SELECT customer_id, COUNT(order_id) AS order_count FROM orders WHERE status = 'completed' GROUP BY customer_id HAVING COUNT(order_id) > 15);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "How many customers placed more than 15 orders?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS count FROM (SELECT customer_id, COUNT(order_id) AS order_count FROM orders WHERE status = 'completed' GROUP BY customer_id HAVING COUNT(order_id) > 15);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What was the revenue from completed orders in each quarter of 2025? Return quarter number (1 to 4) and revenue.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT \n    strftime('%Y', order_date) || '-' || CASE \n        WHEN strftime('%m', order_date) BETWEEN '01' AND '03' THEN 'Q1'\n        WHEN strftime('%m', order_date) BETWEEN '04' AND '06' THEN 'Q2'\n        WHEN strftime('%m', order_date) BETWEEN '07' AND '09' THEN 'Q3'\n        ELSE 'Q4'\n    END AS quarter,\n    SUM(oi.quantity * oi.unit_price) AS revenue\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed' \n    AND strftime('%Y', order_date) = '2025'\nGROUP BY quarter;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What was the revenue from completed orders in each quarter of 2025? Return quarter number (1 to 4) and revenue.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT \n    strftime('%Y', order_date) || '-' || CASE \n        WHEN strftime('%m', order_date) BETWEEN '01' AND '03' THEN 'Q1'\n        WHEN strftime('%m', order_date) BETWEEN '04' AND '06' THEN 'Q2'\n        WHEN strftime('%m', order_date) BETWEEN '07' AND '09' THEN 'Q3'\n        ELSE 'Q4'\n    END AS quarter,\n    SUM(oi.quantity * oi.unit_price) AS revenue\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed' \n    AND strftime('%Y', order_date) = '2025'\nGROUP BY quarter;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "For each country, which product earned the most revenue from completed orders? Return country and product name.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.country, p.name\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.country, p.name\nORDER BY c.country, SUM(oi.quantity * oi.unit_price) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "For each country, which product earned the most revenue from completed orders? Return country and product name.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.country, p.name\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.country, p.name\nORDER BY c.country, SUM(oi.quantity * oi.unit_price) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "By what percentage did revenue from completed orders grow from 2024 to 2025?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT ((SUM(CASE WHEN strftime('%Y', order_date) = '2025' THEN quantity * unit_price ELSE 0 END)) - SUM(CASE WHEN strftime('%Y', order_date) = '2024' THEN quantity * unit_price ELSE 0 END)) * 100.0 / NULLIF(SUM(CASE WHEN strftime('%Y', order_date) = '2024' THEN quantity * unit_price ELSE 0 END), 0) AS growth_percentage\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nWHERE orders.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "By what percentage did revenue from completed orders grow from 2024 to 2025?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT ((SUM(CASE WHEN strftime('%Y', order_date) = '2025' THEN quantity * unit_price ELSE 0 END)) - SUM(CASE WHEN strftime('%Y', order_date) = '2024' THEN quantity * unit_price ELSE 0 END)) * 100.0 / NULLIF(SUM(CASE WHEN strftime('%Y', order_date) = '2024' THEN quantity * unit_price ELSE 0 END), 0) AS growth_percentage\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nWHERE orders.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What is the median unit price across all order items?",
+    "correct": false,
+    "ran": false,
+    "queries": [
+      {
+        "sql": "SELECT MEDIAN(unit_price) FROM order_items;",
+        "error": "no such function: MEDIAN. SQLite has no MEDIAN, so calculate it another way. For parts of a date use strftime(format, column)."
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What is the median unit price across all order items?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT MEDIAN(unit_price) FROM order_items;",
+        "error": "no such function: MEDIAN. SQLite has no MEDIAN, so calculate it another way. For parts of a date use strftime(format, column)."
+      },
+      {
+        "sql": "SELECT AVG(unit_price) OVER (ORDER BY unit_price ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_avg FROM order_items WHERE rowid = (SELECT COUNT(*) * 0.5 + 1 FROM order_items);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "single attempt",
+    "question": "What is the average number of days between a customer's signup and their first order, for customers who have ordered?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(julianday(o.order_date) - julianday(c.signup_date)) AS avg_days_between_signup_and_first_order\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.status = 'completed'\nGROUP BY c.customer_id;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "self-correcting",
+    "question": "What is the average number of days between a customer's signup and their first order, for customers who have ordered?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(julianday(o.order_date) - julianday(c.signup_date)) AS avg_days_between_signup_and_first_order\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.status = 'completed'\nGROUP BY c.customer_id;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "How many reviews gave 5 stars?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM reviews WHERE rating = 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "How many reviews gave 5 stars?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM reviews WHERE rating = 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "Which product costs the shop the most per unit? Return only the product name.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT name FROM products ORDER BY cost DESC LIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "Which product costs the shop the most per unit? Return only the product name.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT name FROM products ORDER BY cost DESC LIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "How many orders did customers from Japan place? Count every status.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE customer_id IN (SELECT customer_id FROM customers WHERE country = 'Japan');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "How many orders did customers from Japan place? Count every status.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE customer_id IN (SELECT customer_id FROM customers WHERE country = 'Japan');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "What is the revenue from completed orders for each customer segment? Return segment and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.segment, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed'\nGROUP BY c.segment;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "What is the revenue from completed orders for each customer segment? Return segment and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.segment, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed'\nGROUP BY c.segment;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "Which month of 2025 had the most completed orders? Return only the month as YYYY-MM.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT strftime('%Y-%m', order_date) AS month\nFROM orders\nWHERE status = 'completed' AND strftime('%Y', order_date) = '2025'\nGROUP BY month\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "Which month of 2025 had the most completed orders? Return only the month as YYYY-MM.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT strftime('%Y-%m', order_date) AS month\nFROM orders\nWHERE status = 'completed' AND strftime('%Y', order_date) = '2025'\nGROUP BY month\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "How many different products has each country bought in completed orders? Return country and number of products.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.country, COUNT(DISTINCT p.product_id) AS num_products\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.country;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "How many different products has each country bought in completed orders? Return country and number of products.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.country, COUNT(DISTINCT p.product_id) AS num_products\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.country;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "What is the average number of items (sum of quantities) in a completed order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(total_items) AS avg_items_per_order\nFROM (\n    SELECT SUM(quantity) AS total_items\n    FROM order_items\n    WHERE order_id IN (\n        SELECT order_id\n        FROM orders\n        WHERE status = 'completed'\n    )\n)",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "What is the average number of items (sum of quantities) in a completed order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(total_items) AS avg_items_per_order\nFROM (\n    SELECT SUM(quantity) AS total_items\n    FROM order_items\n    WHERE order_id IN (\n        SELECT order_id\n        FROM orders\n        WHERE status = 'completed'\n    )\n)",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "Which 3 products were returned most often, by number of returned orders containing them? Return product name and number of orders.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name, COUNT(*) AS num_returned_orders\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'returned'\nGROUP BY p.product_id, p.name\nORDER BY num_returned_orders DESC\nLIMIT 3;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "Which 3 products were returned most often, by number of returned orders containing them? Return product name and number of orders.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name, COUNT(*) AS num_returned_orders\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'returned'\nGROUP BY p.product_id, p.name\nORDER BY num_returned_orders DESC\nLIMIT 3;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "How many customers signed up on a weekend (Saturday or Sunday)?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE strftime('%w', signup_date) IN ('6', '0');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "How many customers signed up on a weekend (Saturday or Sunday)?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE strftime('%w', signup_date) IN ('6', '0');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "For each year, what percentage of orders were cancelled? Return year and percentage.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT \n    strftime('%Y', order_date) AS year,\n    ROUND(100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage_cancelled\nFROM orders\nGROUP BY year\nORDER BY year;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "For each year, what percentage of orders were cancelled? Return year and percentage.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT \n    strftime('%Y', order_date) AS year,\n    ROUND(100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage_cancelled\nFROM orders\nGROUP BY year\nORDER BY year;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "How many customers have had at least 2 orders cancelled?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS count FROM (SELECT customer_id, SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count FROM orders GROUP BY customer_id HAVING cancelled_count >= 2);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "How many customers have had at least 2 orders cancelled?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS count FROM (SELECT customer_id, SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count FROM orders GROUP BY customer_id HAVING cancelled_count >= 2);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "What is the profit margin percentage for each category in completed orders, where margin is (revenue - cost) / revenue? Return category name and percentage.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, \n       ROUND(SUM(oi.quantity * oi.unit_price - p.cost * oi.quantity) * 100.0 / SUM(oi.quantity * oi.unit_price), 2) AS profit_margin_percentage\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed'\nGROUP BY c.name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "What is the profit margin percentage for each category in completed orders, where margin is (revenue - cost) / revenue? Return category name and percentage.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, \n       ROUND(SUM(oi.quantity * oi.unit_price - p.cost * oi.quantity) * 100.0 / SUM(oi.quantity * oi.unit_price), 2) AS profit_margin_percentage\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed'\nGROUP BY c.name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "Which product has the best average rating in each category? Return category name and product name.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, p.name AS product_name\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY c.category_id, p.product_id\nORDER BY c.category_id, AVG(r.rating) DESC;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "Which product has the best average rating in each category? Return category name and product name.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, p.name AS product_name\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY c.category_id, p.product_id\nORDER BY c.category_id, AVG(r.rating) DESC;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "How many days were there between the first and the last order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT MIN(order_date) - MAX(order_date) AS days_between_first_last_order FROM orders;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "How many days were there between the first and the last order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT MIN(order_date) - MAX(order_date) AS days_between_first_last_order FROM orders;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "single attempt",
+    "question": "What share of completed-order revenue, in percent, came from the top 10 customers by completed-order revenue?",
+    "correct": false,
+    "ran": false,
+    "queries": [
+      {
+        "sql": "SELECT ROUND(SUM(completed_revenue_top_10) * 100.0 / SUM(completed_revenue_all), 2) AS share_percent\nFROM (\n    SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n    FROM orders o\n    JOIN order_items oi ON o.order_id = oi.order_id\n    WHERE o.status = 'completed'\n    GROUP BY customer_id\n) AS top_10_calc\nWHERE customer_id IN (\n    SELECT customer_id\n    FROM (\n        SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n        FROM orders o\n        JOIN order_items oi ON o.order_id = oi.order_id\n        WHERE o.status = 'completed'\n        GROUP BY customer_id\n        ORDER BY completed_revenue DESC\n        LIMIT 10\n    ) AS ranked_customers\n);",
+        "error": "no such column: completed_revenue_top_10. No table has this column."
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "self-correcting",
+    "question": "What share of completed-order revenue, in percent, came from the top 10 customers by completed-order revenue?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT ROUND(SUM(completed_revenue_top_10) * 100.0 / SUM(completed_revenue_all), 2) AS share_percent\nFROM (\n    SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n    FROM orders o\n    JOIN order_items oi ON o.order_id = oi.order_id\n    WHERE o.status = 'completed'\n    GROUP BY customer_id\n) AS top_10_calc\nWHERE customer_id IN (\n    SELECT customer_id\n    FROM (\n        SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n        FROM orders o\n        JOIN order_items oi ON o.order_id = oi.order_id\n        WHERE o.status = 'completed'\n        GROUP BY customer_id\n        ORDER BY completed_revenue DESC\n        LIMIT 10\n    ) AS ranked_customers\n);",
+        "error": "no such column: completed_revenue_top_10. No table has this column."
+      },
+      {
+        "sql": "SELECT ROUND(SUM(completed_revenue) * 100.0 / SUM(completed_revenue_all), 2) AS share_percent\nFROM (\n    SELECT customer_id, completed_revenue, completed_revenue_all\n    FROM (\n        SELECT \n            customer_id, \n            SUM(oi.quantity * oi.unit_price) AS completed_revenue,\n            (SELECT SUM(oi2.quantity * oi2.unit_price) \n             FROM orders o2 \n             JOIN order_items oi2 ON o2.order_id = oi2.order_id \n             WHERE o2.status = 'completed') AS completed_revenue_all\n        FROM orders o\n        JOIN order_items oi ON o.order_id = oi.order_id\n        WHERE o.status = 'completed'\n        GROUP BY customer_id\n    ) AS all_customers\n) AS filtered_customers\nWHERE completed_revenue IN (\n    SELECT completed_revenue\n    FROM (\n        SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n        FROM orders o\n        JOIN order_items oi ON o.order_id = oi.order_id\n        WHERE o.status = 'completed'\n        GROUP BY customer_id\n        ORDER BY completed_revenue DESC\n        LIMIT 10\n    ) AS top_10\n);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many customers are there?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS count FROM customers;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many customers are from India?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE country = 'India';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many orders were cancelled?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "List the names of all product categories.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT name FROM categories;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What is the average review rating across all reviews?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(rating) FROM reviews;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many business customers signed up in 2024?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE segment = 'business' AND signup_date >= '2024-01-01' AND signup_date < '2025-01-01';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many products are in each category? Return category name and count.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name, COUNT(p.product_id) AS product_count\nFROM categories c\nLEFT JOIN products p ON c.category_id = p.category_id\nGROUP BY c.category_id;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What is the total revenue from completed orders?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT SUM(oi.quantity * oi.unit_price) AS total_revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What is the revenue from completed orders for each category? Return category name and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed'\nGROUP BY c.name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "Which 5 products sold the most units in completed orders? Return product name and units.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name, SUM(oi.quantity) AS units\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY oi.product_id\nORDER BY units DESC\nLIMIT 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "Which country has the most customers? Return only the country.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT country FROM customers GROUP BY country ORDER BY COUNT(*) DESC LIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many customers have never placed an order?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM customers WHERE customer_id NOT IN (SELECT DISTINCT customer_id FROM orders);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many completed orders were placed in each month of 2025? Return month as YYYY-MM and count.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT strftime('%Y-%m', order_date) AS month, COUNT(*) AS count\nFROM orders\nWHERE status = 'completed' AND strftime('%Y', order_date) = '2025'\nGROUP BY month;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "Who are the top 3 customers by revenue from completed orders? Return customer name and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed'\nGROUP BY c.customer_id, c.name\nORDER BY revenue DESC\nLIMIT 3;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What is the average value of a completed order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(oi.quantity * oi.unit_price) AS avg_order_value\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What percentage of all orders were returned?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT CAST(SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage_returned FROM orders;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What is the total profit from completed orders, where profit is revenue minus product cost?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT SUM(oi.quantity * oi.unit_price - p.cost * oi.quantity) AS total_profit\nFROM order_items oi\nJOIN products p ON oi.product_id = p.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "Which category has the highest average review rating? Return only the category name.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY c.category_id, c.name\nORDER BY AVG(r.rating) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "Which products have an average rating below 3.5? Return product names.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name\nFROM products p\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY p.product_id\nHAVING AVG(r.rating) < 3.5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "How many customers placed more than 15 orders?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS count FROM (SELECT customer_id, COUNT(order_id) AS order_count FROM orders WHERE status = 'completed' GROUP BY customer_id HAVING COUNT(order_id) > 15);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What was the revenue from completed orders in each quarter of 2025? Return quarter number (1 to 4) and revenue.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT \n    strftime('%Y', order_date) || '-' || CASE \n        WHEN strftime('%m', order_date) BETWEEN '01' AND '03' THEN 'Q1'\n        WHEN strftime('%m', order_date) BETWEEN '04' AND '06' THEN 'Q2'\n        WHEN strftime('%m', order_date) BETWEEN '07' AND '09' THEN 'Q3'\n        ELSE 'Q4'\n    END AS quarter,\n    SUM(oi.quantity * oi.unit_price) AS revenue\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed' \n    AND strftime('%Y', o.order_date) = '2025'\nGROUP BY quarter;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "For each country, which product earned the most revenue from completed orders? Return country and product name.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.country, p.name\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.country, p.name\nORDER BY c.country, SUM(oi.quantity * oi.unit_price) DESC\nLIMIT 100;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "By what percentage did revenue from completed orders grow from 2024 to 2025?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT ((SUM(CASE WHEN strftime('%Y', order_date) = '2025' THEN quantity * unit_price ELSE 0 END)) - SUM(CASE WHEN strftime('%Y', order_date) = '2024' THEN quantity * unit_price ELSE 0 END)) * 100.0 / NULLIF(SUM(CASE WHEN strftime('%Y', order_date) = '2024' THEN quantity * unit_price ELSE 0 END), 0) AS growth_percentage\nFROM order_items\nJOIN orders ON order_items.order_id = orders.order_id\nWHERE orders.status = 'completed';",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What is the median unit price across all order items?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT MEDIAN(unit_price) FROM order_items;",
+        "error": "no such function: MEDIAN. SQLite has no MEDIAN, so calculate it another way. For parts of a date use strftime(format, column)."
+      },
+      {
+        "sql": "SELECT AVG(unit_price) OVER (ORDER BY unit_price ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_avg FROM order_items WHERE rowid = (SELECT COUNT(*) * 0.5 + 1 FROM order_items);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "development",
+    "flow": "langgraph",
+    "question": "What is the average number of days between a customer's signup and their first order, for customers who have ordered?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(julianday(o.order_date) - julianday(c.signup_date)) AS avg_days_between_signup_and_first_order\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.status = 'completed'\nGROUP BY c.customer_id;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "How many reviews gave 5 stars?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) FROM reviews WHERE rating = 5;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "Which product costs the shop the most per unit? Return only the product name.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT name FROM products ORDER BY cost DESC LIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "How many orders did customers from Japan place? Count every status.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS order_count FROM orders WHERE customer_id IN (SELECT customer_id FROM customers WHERE country = 'Japan');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "What is the revenue from completed orders for each customer segment? Return segment and revenue.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.segment, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status = 'completed'\nGROUP BY c.segment;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "Which month of 2025 had the most completed orders? Return only the month as YYYY-MM.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT strftime('%Y-%m', order_date) AS month\nFROM orders\nWHERE status = 'completed' AND strftime('%Y', order_date) = '2025'\nGROUP BY month\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "How many different products has each country bought in completed orders? Return country and number of products.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.country, COUNT(DISTINCT p.product_id) AS num_products\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nJOIN order_items oi ON o.order_id = oi.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'completed'\nGROUP BY c.country;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "What is the average number of items (sum of quantities) in a completed order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT AVG(total_items) AS avg_items_per_order\nFROM (\n    SELECT SUM(quantity) AS total_items\n    FROM order_items\n    WHERE order_id IN (\n        SELECT order_id\n        FROM orders\n        WHERE status = 'completed'\n    )\n)",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "Which 3 products were returned most often, by number of returned orders containing them? Return product name and number of orders.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT p.name, COUNT(*) AS num_returned_orders\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nJOIN products p ON oi.product_id = p.product_id\nWHERE o.status = 'returned'\nGROUP BY p.product_id, p.name\nORDER BY num_returned_orders DESC\nLIMIT 3;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "How many customers signed up on a weekend (Saturday or Sunday)?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE strftime('%w', signup_date) IN ('6', '0');",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "For each year, what percentage of orders were cancelled? Return year and percentage.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT \n    strftime('%Y', order_date) AS year,\n    ROUND(100.0 * SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage_cancelled\nFROM orders\nGROUP BY year\nORDER BY year;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "How many customers have had at least 2 orders cancelled?",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT COUNT(*) AS count FROM (SELECT customer_id, SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) AS cancelled_count FROM orders GROUP BY customer_id HAVING cancelled_count >= 2);",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "What is the profit margin percentage for each category in completed orders, where margin is (revenue - cost) / revenue? Return category name and percentage.",
+    "correct": true,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, \n       ROUND(SUM(oi.quantity * oi.unit_price - p.cost * oi.quantity) * 100.0 / SUM(oi.quantity * oi.unit_price), 2) AS profit_margin_percentage\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN order_items oi ON p.product_id = oi.product_id\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status = 'completed'\nGROUP BY c.name;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "Which product has the best average rating in each category? Return category name and product name.",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT c.name AS category_name, p.name AS product_name\nFROM categories c\nJOIN products p ON c.category_id = p.category_id\nJOIN reviews r ON p.product_id = r.product_id\nGROUP BY c.category_id, p.product_id\nORDER BY c.category_id, AVG(r.rating) DESC;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "How many days were there between the first and the last order?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT MIN(order_date) - MAX(order_date) AS days_between_first_last_order FROM orders;",
+        "error": null
+      }
+    ]
+  },
+  {
+    "set": "held-out",
+    "flow": "langgraph",
+    "question": "What share of completed-order revenue, in percent, came from the top 10 customers by completed-order revenue?",
+    "correct": false,
+    "ran": true,
+    "queries": [
+      {
+        "sql": "SELECT ROUND(SUM(completed_revenue_top_10) * 100.0 / SUM(completed_revenue_all), 2) AS share_percent\nFROM (\n    SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n    FROM orders o\n    JOIN order_items oi ON o.order_id = oi.order_id\n    WHERE o.status = 'completed'\n    GROUP BY customer_id\n) AS top_10_calc\nWHERE customer_id IN (\n    SELECT customer_id\n    FROM (\n        SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n        FROM orders o\n        JOIN order_items oi ON o.order_id = oi.order_id\n        WHERE o.status = 'completed'\n        GROUP BY customer_id\n        ORDER BY completed_revenue DESC\n        LIMIT 10\n    ) AS ranked_customers\n);",
+        "error": "no such column: completed_revenue_top_10. No table has this column."
+      },
+      {
+        "sql": "SELECT ROUND(SUM(completed_revenue) * 100.0 / SUM(completed_revenue_all), 2) AS share_percent\nFROM (\n    SELECT customer_id, completed_revenue, completed_revenue_all\n    FROM (\n        SELECT \n            customer_id, \n            SUM(oi.quantity * oi.unit_price) AS completed_revenue,\n            (SELECT SUM(oi2.quantity * oi2.unit_price) \n             FROM orders o2 \n             JOIN order_items oi2 ON o2.order_id = oi2.order_id \n             WHERE o2.status = 'completed') AS completed_revenue_all\n        FROM orders o\n        JOIN order_items oi ON o.order_id = oi.order_id\n        WHERE o.status = 'completed'\n        GROUP BY customer_id\n    ) AS all_customers\n) AS filtered_customers\nWHERE completed_revenue IN (\n    SELECT completed_revenue\n    FROM (\n        SELECT customer_id, SUM(oi.quantity * oi.unit_price) AS completed_revenue\n        FROM orders o\n        JOIN order_items oi ON o.order_id = oi.order_id\n        WHERE o.status = 'completed'\n        GROUP BY customer_id\n        ORDER BY completed_revenue DESC\n        LIMIT 10\n    ) AS top_10\n);",
+        "error": null
+      }
+    ]
+  }
+]
